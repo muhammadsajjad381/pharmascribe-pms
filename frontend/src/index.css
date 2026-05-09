@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    @apply border-slate-200 dark:border-zinc-800;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply font-sans bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-slate-100 transition-colors duration-200;
+  }
+
+  input, select, textarea {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .card {
+    @apply bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-md;
+  }
+
+  /* ── Sharp Sidebar Nav Items ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-sm transition-all duration-150 text-slate-500 dark:text-zinc-400 text-sm font-medium hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-white;
+  }
+  .nav-item.active {
+    @apply bg-emerald-600 text-white hover:bg-emerald-600 hover:text-white;
+  }
+
+  /* ── Inputs ── */
+  .input-base {
+    @apply h-9 px-3 w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded-sm text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:ring-1 focus:ring-emerald-600 focus:border-emerald-600 transition-all;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 h-9 bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold rounded-sm transition-all;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 h-9 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-slate-400 text-sm font-semibold rounded-sm hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-all;
+  }
+
+  /* ── Tables ── */
+  .table-header-cell {
+    @apply text-left px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-500 bg-slate-50 dark:bg-zinc-800/60 border-b border-slate-200 dark:border-zinc-800 whitespace-nowrap;
+  }
+  .table-cell {
+    @apply px-4 py-3 text-sm text-slate-700 dark:text-zinc-300 border-b border-slate-100 dark:border-zinc-800/70 whitespace-nowrap;
+  }
+  .table-row {
+    @apply hover:bg-slate-50 dark:hover:bg-zinc-800/40 transition-colors;
+  }
+
+  /* ── Scrollable Table Container — with styled horizontal bar ── */
+  .table-scroll {
+    @apply overflow-x-auto;
+    /* Fade-shadow on right edge when content overflows */
+    background:
+      linear-gradient(to right, white 0%, transparent 2%) left center,
+      linear-gradient(to left,  white 0%, transparent 2%) right center,
+      radial-gradient(farthest-side at 0%   50%, rgba(0,0,0,.06), transparent) left center,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.06), transparent) right center;
+    background-repeat: no-repeat;
+    background-size: 4rem 100%, 4rem 100%, 1.8rem 100%, 1.8rem 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  .dark .table-scroll {
+    background:
+      linear-gradient(to right, #18181b 0%, transparent 2%) left center,
+      linear-gradient(to left,  #18181b 0%, transparent 2%) right center,
+      radial-gradient(farthest-side at 0%   50%, rgba(0,0,0,.25), transparent) left center,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.25), transparent) right center;
+    background-repeat: no-repeat;
+    background-size: 4rem 100%, 4rem 100%, 1.8rem 100%, 1.8rem 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  /* ── KPI Card ── */
+  .kpi-card {
+    @apply bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 border-l-4 border-l-emerald-600 rounded-md p-4;
+  }
+
+  /* ── Status Badges ── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-sm;
+  }
+  .badge-success { @apply badge bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400; }
+  .badge-warning { @apply badge bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400; }
+  .badge-danger  { @apply badge bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400; }
+  .badge-info    { @apply badge bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400; }
+  .badge-neutral { @apply badge bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400; }
+
+  /* ── Keyboard shortcut badges ── */
+  .kbd {
+    @apply inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-sm border border-slate-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 shadow-[0_1px_0_rgba(0,0,0,.15)] dark:shadow-[0_1px_0_rgba(0,0,0,.4)] leading-none;
+  }
+}
+
+/* ────────────────────────────────────────────────
+   Vertical Scrollbar (sidebar, modals, lists)
+──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;   /* horizontal bar height */
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;    /* slate-200 */
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;    /* slate-300 */
+}
+
+/* Dark mode overrides */
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;    /* zinc-700 */
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;    /* zinc-600 */
+}
+
+/* Horizontal scrollbar — slightly taller for easier grabbing */
+::-webkit-scrollbar:horizontal {
+  height: 5px;
+}
+::-webkit-scrollbar-track:horizontal {
+  background: #f8fafc;    /* slate-50 */
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-track:horizontal {
+  background: #27272a;    /* zinc-800 */
+}
+::-webkit-scrollbar-thumb:horizontal {
+  background: #94a3b8;    /* slate-400 — visible but not loud */
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background: #059669;    /* emerald-600 — on-brand hover colour */
+}
+.dark ::-webkit-scrollbar-thumb:horizontal {
+  background: #52525b;    /* zinc-600 */
+}
+.dark ::-webkit-scrollbar-thumb:horizontal:hover {
+  background: #10b981;    /* emerald-500 */
+}
+
+/* ────────────────────────────────────────────────
+   Page + Modal Animations
+──────────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-page { animation: fadeSlideIn 0.2s ease-out; }
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(1.5rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-from-right { animation: slideFromRight 0.2s ease-out; }
