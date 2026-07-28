@@ -12,6 +12,6 @@ const CustomerSchema = new mongoose.Schema({
   totalSpend: { type: Number, default: 0 },
   rx: { type: Boolean, default: false },
   rxFiles: [{ type: String }],
-}, { timestamps: true });
+}, { timestamps: true });  
 
 module.exports = mongoose.model('Customer', CustomerSchema);

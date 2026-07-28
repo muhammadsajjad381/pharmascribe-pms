@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-
+//Mongo db database is on local server compass not on atlas
 const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI, {
